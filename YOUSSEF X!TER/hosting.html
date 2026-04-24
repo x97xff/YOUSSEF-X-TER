@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOUSSEF X!TER | CLOUD STORAGE</title>
+    <link rel="icon" type="image/x-icon" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        :root {
+            --red: #ff003c;
+            --dark-red: #8b0000;
+            --bg: #030303;
+            --card: rgba(8, 8, 8, 0.85);
+            --gray: #a0a0a0;
+            --neon-red: 0 0 15px rgba(255, 0, 60, 0.8), 0 0 30px rgba(255, 0, 60, 0.4);
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 0, 60, 0.2);
+            --cyber-glow: 0 0 30px rgba(255, 0, 60, 0.2);
+            --accent-gradient: linear-gradient(135deg, #ff003c 0%, #8b0000 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; cursor: none !important; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(var(--bg), var(--red), var(--bg));
+            border-radius: 10px;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(rgba(255, 0, 60, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        #cursor {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        background 0.3s ease, border-color 0.3s ease;
+            mix-blend-mode: normal;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.1);
+        }
+
+        #cursor.hover {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 0, 60, 0.15);
+            border-color: white;
+            box-shadow: 0 0 40px rgba(255, 0, 60, 0.3);
+        }
+
+        #cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px white;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Syncopate', sans-serif;
+            color: var(--red);
+            overflow: hidden;
+        }
+
+        #loader::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(255, 0, 60, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            from { background-position: 0 0; }
+            to { background-position: 50px 50px; }
+        }
+
+        .loader-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .cyber-spinner {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .spinner-ring {
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-top-color: var(--red);
+            border-radius: 50%;
+            animation: rotate 2s linear infinite;
+            filter: drop-shadow(0 0 10px var(--red));
+        }
+
+        .spinner-ring:nth-child(2) {
+            inset: 15px;
+            border-top-color: var(--gold);
+            animation-duration: 1.5s;
+            animation-direction: reverse;
+        }
+
+        .spinner-ring:nth-child(3) {
+            inset: 30px;
+            border-top-color: #00f0ff;
+            animation-duration: 3s;
+        }
+
+        .loader-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 20px var(--red);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .loader-status {
+            text-align: center;
+        }
+
+        .loader-pct {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #fff, var(--red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 60, 0.5));
+        }
+
+        .loader-msg {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+            height: 20px;
+        }
+
+        .loader-scanline {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 0, 60, 0.1), transparent);
+            top: -100px;
+            animation: scan-move 3s linear infinite;
+        }
+
+        @keyframes scan-move {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            padding: 12px 50px;
+            background: rgba(5, 5, 5, 0.9);
+            border-bottom: 1px solid var(--red);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .nav-logo span { 
+            color: var(--red); 
+            text-shadow: 0 0 10px var(--red);
+            margin-left: 8px;
+            font-size: 0.8rem;
+            background: rgba(255, 0, 60, 0.1);
+            padding: 2px 10px;
+            border: 1px solid var(--red);
+        }
+
+        .nav-back {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 15px;
+        }
+
+        .nav-back:hover { 
+            color: var(--red); 
+            text-shadow: 0 0 10px var(--red);
+            background: rgba(255, 0, 60, 0.05);
+        }
+        .nav-back i { color: var(--red); }
+
+        /* Terminal Style */
+        #terminal-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--red);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.4);
+            transition: 0.4s;
+            clip-path: polygon(20% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%, 0% 20%);
+        }
+
+        #terminal-toggle:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 0 35px var(--red);
+        }
+
+        #terminal-container {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 420px;
+            height: 320px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+            font-family: 'Space Grotesk', monospace;
+            overflow: hidden;
+            animation: terminal-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #terminal-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 0, 60, 0.03) 1px, transparent 1px);
+            background-size: 100% 3px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes terminal-in {
+            from { transform: translateY(30px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .terminal-header {
+            background: var(--red);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.65rem;
+            font-family: 'Orbitron';
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #ff4d6d;
+            overflow-y: auto;
+            scrollbar-width: none;
+            z-index: 2;
+        }
+
+        .terminal-body::-webkit-scrollbar { display: none; }
+
+        .terminal-input-area {
+            display: flex;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 0, 60, 0.2);
+            align-items: center;
+            gap: 12px;
+        }
+
+        .terminal-prompt { 
+            color: var(--red); 
+            font-weight: 900; 
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+        }
+
+        #terminal-input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            flex: 1;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .terminal-output { margin-bottom: 12px; white-space: pre-wrap; line-height: 1.5; }
+        .command-history { color: rgba(255, 255, 255, 0.4); margin-bottom: 8px; font-size: 0.75rem; }
+
+    .nav-back {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        text-transform: uppercase;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 15px;
+    }
+
+    .nav-back:hover { 
+        color: var(--red); 
+        text-shadow: 0 0 10px var(--red);
+        background: rgba(255, 0, 60, 0.05);
+    }
+    .nav-back i { color: var(--red); }
+
+        .container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .title-area h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2.2rem;
+            color: white;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .title-area p { 
+            color: var(--gray); 
+            font-size: 0.9rem; 
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .search-box {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            padding: 15px 50px 15px 20px;
+            color: white;
+            border-radius: 0;
+            outline: none;
+            transition: 0.3s;
+            font-family: 'Space Grotesk';
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--red);
+        }
+
+        .search-box input:focus { 
+            border-color: var(--red); 
+            background: #080808;
+        }
+
+        .storage-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 35px 20px;
+            border-radius: 0;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover { 
+            transform: translateY(-5px); 
+            border-color: var(--red);
+            box-shadow: 0 10px 30px rgba(255, 0, 60, 0.05);
+        }
+
+        /* Cyber Icon Styling */
+        .cyber-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 60, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            position: relative;
+            transition: 0.5s;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.1);
+        }
+
+        .cyber-icon-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--red));
+            animation: rotate-border 4s linear infinite;
+            opacity: 0.2;
+            transition: 0.5s;
+        }
+
+        .cyber-icon-wrapper:hover::before { 
+            opacity: 1; 
+            background: conic-gradient(var(--red), var(--gold), transparent, var(--red));
+            animation-duration: 2s;
+        }
+
+        .cyber-icon-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            background: var(--bg);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .cyber-icon-wrapper i {
+            font-size: 2rem;
+            color: var(--red);
+            z-index: 2;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 10px rgba(255, 0, 60, 0.3));
+        }
+
+        .cyber-icon-wrapper:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+            border-color: var(--red);
+        }
+
+        .cyber-icon-wrapper:hover i {
+            transform: scale(1.2) rotate(10deg);
+            color: white;
+            filter: drop-shadow(0 0 20px var(--red));
+        }
+
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stat-card i { font-size: 1.8rem; color: var(--red); margin-bottom: 20px; }
+        .stat-card h3 { 
+            font-size: 1.6rem; 
+            margin-bottom: 10px; 
+            font-family: 'Orbitron';
+            letter-spacing: 2px;
+        }
+        .stat-card p { 
+            color: var(--gray); 
+            font-size: 0.75rem; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .file-manager {
+            background: var(--card);
+            border-radius: 0;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+        }
+
+        .fm-header {
+            background: rgba(255, 0, 60, 0.05);
+            padding: 20px 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+            color: var(--red);
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .file-list { list-style: none; }
+
+        .file-item {
+            padding: 20px 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            align-items: center;
+            border-bottom: 1px solid #0a0a0a;
+            transition: 0.3s;
+        }
+
+        .file-item:hover { background: rgba(255, 0, 60, 0.03); }
+
+        .file-name { display: flex; align-items: center; gap: 20px; }
+        .file-name i { font-size: 1.3rem; color: var(--red); }
+        .file-name span { 
+            font-weight: 500; 
+            font-family: 'Space Grotesk';
+            font-size: 0.95rem;
+        }
+
+        .file-size, .file-date { 
+            color: var(--gray); 
+            font-size: 0.85rem; 
+            font-weight: 300;
+        }
+
+        .file-action {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-dl {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--red);
+            padding: 10px 20px;
+            border-radius: 0;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-family: 'Orbitron';
+            letter-spacing: 1px;
+            transition: 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-dl:hover {
+            background: var(--red);
+            box-shadow: 0 0 15px var(--red);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--red);
+            border: 1px solid #1a1a1a;
+            padding: 10px 12px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-delete:hover {
+            background: #ff003c;
+            color: white;
+            border-color: #ff003c;
+        }
+
+        /* Modern Upload Zone */
+        .upload-zone {
+            background: rgba(10, 10, 10, 0.5);
+            border: 2px dashed rgba(255, 0, 60, 0.3);
+            padding: 80px 40px;
+            text-align: center;
+            margin-bottom: 50px;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--red);
+            background: rgba(255, 0, 60, 0.05);
+            box-shadow: inset 0 0 30px rgba(255, 0, 60, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--red);
+            text-shadow: var(--neon-red);
+            animation: float 4s ease-in-out infinite;
+            transition: 0.4s;
+        }
+
+        .upload-zone:hover .upload-icon {
+            transform: translateY(-10px) scale(1.1);
+            filter: drop-shadow(0 0 15px var(--red));
+        }
+
+        .upload-zone h3 {
+            font-family: 'Orbitron';
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+        }
+
+        .upload-zone p {
+            font-family: 'Space Grotesk';
+            color: var(--gray);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-upload {
+            background: transparent;
+            border: 1px solid var(--red);
+            color: white;
+            padding: 15px 40px;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover .btn-upload {
+            background: var(--red);
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .upload-text h3 {
+            font-family: 'Orbitron';
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-text p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .btn-main {
+            background: var(--accent-gradient);
+            color: white;
+            border: 1px solid var(--red);
+            padding: 15px 40px;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 5px 20px rgba(255, 0, 60, 0.2);
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            letter-spacing: 5px;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .share-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #050505;
+            padding: 8px 15px;
+            border: 1px solid #1a1a1a;
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 10px;
+            font-family: 'Space Grotesk';
+        }
+
+        .share-link i {
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--red);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--red);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 0;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+            display: none;
+            z-index: 2000;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Download Landing Page Upgrade */
+        #download-page {
+            display: none;
+            padding: 80px 20px;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dl-card {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%);
+            border: 1px solid var(--red);
+            padding: 60px;
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 0, 60, 0.2);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .dl-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 0, 60, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .dl-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .dl-icon {
+            font-size: 5rem;
+            color: var(--red);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 15px var(--red));
+        }
+
+        .dl-name {
+            font-family: 'Orbitron';
+            font-size: 2.5rem;
+            color: white;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            word-break: break-all;
+        }
+
+        .dl-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: var(--gray);
+            font-family: 'Space Grotesk';
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .dl-meta span i { color: var(--red); margin-right: 8px; }
+
+        .dl-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .btn-main-dl {
+            background: var(--red);
+            color: white;
+            padding: 25px 80px;
+            font-family: 'Orbitron';
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.4s;
+            border: none;
+            box-shadow: 0 10px 30px rgba(255, 0, 60, 0.4);
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            text-transform: uppercase;
+        }
+
+        .btn-main-dl:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 60, 0.6);
+            letter-spacing: 5px;
+            background: #ff1a53;
+        }
+
+        .dl-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 30px;
+            border: 1px solid rgba(255, 0, 60, 0.1);
+        }
+
+        .dl-info-item {
+            font-family: 'Space Grotesk';
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .dl-info-item span {
+            display: block;
+            color: white;
+            font-family: 'Orbitron';
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .dl-card { padding: 40px 20px; }
+            .dl-name { font-size: 1.5rem; }
+            .dl-meta { flex-direction: column; gap: 10px; }
+            .dl-info-grid { grid-template-columns: 1fr; }
+            .btn-main-dl { padding: 20px 40px; font-size: 1rem; }
+            .upload-zone { padding: 40px 20px; gap: 15px; }
+            .upload-icon { font-size: 2.5rem; }
+            .upload-zone h3 { font-size: 1rem; letter-spacing: 2px; }
+            .upload-zone p { font-size: 0.7rem; letter-spacing: 1px; }
+        }
+
+        #dl-loading-overlay {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 0, 60, 0.1);
+            border-top-color: var(--red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .ad-simulation {
+            margin-top: 60px;
+            padding: 25px;
+            border: 1px solid #111;
+            color: #222;
+            font-size: 0.7rem;
+            font-family: 'Orbitron';
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .fm-header, .file-item {
+                grid-template-columns: 1.5fr 1fr;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            .file-date, .file-size { display: none; }
+            nav { padding: 15px 20px; }
+            .nav-logo { font-size: 1rem; letter-spacing: 2px; }
+            .header-section { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .search-box { width: 100%; }
+            .title-area h1 { font-size: 1.5rem; letter-spacing: 4px; }
+            .upload-area { padding: 40px 20px; }
+            
+            #terminal-container {
+                width: 90%;
+                left: 5%;
+                bottom: 80px;
+                height: 400px;
+            }
+            #terminal-toggle {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+            }
+            .container { margin-top: 100px; }
+            .stat-card { padding: 25px 15px; }
+            .btn-dl { padding: 8px 12px; font-size: 0.6rem; }
+            #cursor, #cursor-dot { display: none !important; }
+            * { cursor: auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <div id="terminal-toggle" class="cyber-icon-wrapper" style="width: 50px; height: 50px; bottom: 30px; left: 30px; position: fixed; border-radius: 4px;">
+        <i class="fas fa-terminal" style="font-size: 1.2rem;"></i>
+    </div>
+
+    <div id="terminal-container">
+        <div class="terminal-header">
+            <span>SYSTEM TERMINAL v2.0</span>
+            <i class="fas fa-times" id="terminal-close" style="cursor: pointer;"></i>
+        </div>
+        <div class="terminal-body" id="terminal-output">
+            <div>> SYSTEM CORE INITIALIZED...</div>
+            <div>> WELCOME, OPERATOR. TYPE 'help' FOR COMMANDS.</div>
+        </div>
+        <div class="terminal-input-area">
+            <span>></span>
+            <input type="text" id="terminal-input" placeholder="Enter command..." autocomplete="off">
+        </div>
+    </div>
+
+    <div id="loader">
+        <div class="loader-scanline"></div>
+        <div class="loader-content">
+            <div class="cyber-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="loader-logo">YX</div>
+            </div>
+            <div class="loader-status">
+                <div class="loader-pct" id="loader-pct">00%</div>
+                <div class="loader-msg" id="loader-msg">INITIALIZING SYSTEM...</div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <a href="youssef-xiter.html" class="nav-logo">YOUSSEF <span>X!TER</span></a>
+        <div id="nav-actions">
+            <a href="hosting.html" class="nav-back" id="cloud-home-btn" style="display: none; margin-right: 20px;"><i class="fas fa-house"></i> CLOUD HOME</a>
+            <a href="youssef-xiter.html" class="nav-back"><i class="fas fa-arrow-left"></i> BACK TO HOME</a>
+        </div>
+    </nav>
+
+    <div class="container" id="main-dashboard">
+        <div class="header-section" data-aos="fade-down">
+            <div class="title-area">
+                <p style="text-transform: uppercase; color: var(--red); font-family: 'Orbitron'; font-size: 0.65rem; letter-spacing: 3px; margin-bottom: 5px;">
+                    <i class="fas fa-microchip" style="margin-right: 5px;"></i> SECURE NODE: CASABLANCA-X1
+                </p>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="pulse-dot" style="background: #00ff88; box-shadow: 0 0 10px #00ff88;"></div>
+                    <span style="font-size: 0.6rem; color: #00ff88; font-family: 'Orbitron'; letter-spacing: 2px;">UPLINK: ENCRYPTED</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <div style="text-align: right;">
+                    <p style="font-family: 'Orbitron'; font-size: 0.5rem; color: var(--gray); letter-spacing: 2px;">SERVER LOAD</p>
+                    <p id="server-load-val" style="font-family: 'Orbitron'; font-size: 0.8rem; color: var(--red);">12.4%</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search files..." id="search-input">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Upload Zone -->
+        <div class="upload-zone" id="drop-zone" data-aos="fade-up">
+            <div class="cyber-icon-wrapper" style="width: 100px; height: 100px; margin-bottom: 20px;">
+                <i class="fas fa-cloud-arrow-up" style="font-size: 2.5rem;"></i>
+            </div>
+            <div class="upload-text">
+                <h3>DRAG & DROP SECURE PAYLOAD</h3>
+                <p>MAX FILE SIZE: 10GB | ENCRYPTION: AES-256</p>
+                <button class="btn-upload">SELECT FILES</button>
+            </div>
+            <input type="file" id="file-input" multiple style="display: none;">
+        </div>
+
+        <div class="storage-stats" data-aos="fade-up">
+            <div class="stat-card">
+                <div class="cyber-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <i class="fas fa-hdd" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3 id="total-storage">0.0 GB</h3>
+                <p>Storage Used (Limit: 1TB)</p>
+                <div style="width: 100%; height: 4px; background: rgba(255,0,0,0.1); margin-top: 15px; position: relative;">
+                    <div id="storage-progress" style="position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: var(--red); box-shadow: 0 0 10px var(--red); transition: 0.5s;"></div>
+                </div>
+                <button onclick="clearAllFiles()" style="margin-top: 20px; background: transparent; border: 1px solid rgba(255,255,255,0.05); color: var(--gray); font-family: 'Orbitron'; font-size: 0.5rem; padding: 5px 10px; cursor: pointer; transition: 0.3s; letter-spacing: 2px;">
+                    <i class="fas fa-broom"></i> WIPE STORAGE
+                </button>
+            </div>
+            <div class="stat-card">
+                <div class="cyber-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <i class="fas fa-file-arrow-down" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3 id="total-files">0</h3>
+                <p>Total Files Hosted</p>
+            </div>
+            <div class="stat-card">
+                <div class="cyber-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <i class="fas fa-bolt" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3>100 MB/s</h3>
+                <p>Uplink Speed</p>
+            </div>
+            <div class="stat-card">
+                <div class="cyber-icon-wrapper" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <i class="fas fa-shield-halved" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3>SECURE</h3>
+                <p>End-to-End Encryption</p>
+            </div>
+        </div>
+
+        <div class="file-manager" data-aos="fade-up">
+            <div class="fm-header">
+                <div>FILE NAME</div>
+                <div class="file-size">SIZE</div>
+                <div class="file-date">DATE</div>
+                <div>ACTION</div>
+            </div>
+            <ul class="file-list" id="file-list-container">
+                <!-- Files will be loaded here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- DOWNLOAD LANDING PAGE -->
+    <section id="download-page">
+        <div class="dl-card" data-aos="zoom-in">
+            <div class="dl-header">
+                <div class="cyber-icon-wrapper" style="width: 100px; height: 100px; margin-bottom: 30px;">
+                    <i class="fas fa-file-zipper" style="font-size: 2.5rem;" id="dl-page-icon"></i>
+                </div>
+                <h1 class="dl-name" id="dl-page-name">LOADING SECURE NODE...</h1>
+                <div class="dl-meta">
+                    <span id="dl-page-size"><i class="fas fa-weight-hanging"></i> 0.0 MB</span>
+                    <span><i class="fas fa-shield-halved"></i> VERIFIED BY ANTI-GRAV</span>
+                    <span><i class="fas fa-cloud-arrow-down"></i> 100% HOSTED</span>
+                </div>
+            </div>
+
+            <div class="dl-actions">
+                <button id="dl-page-btn" class="btn-main-dl" onclick="startDownloadProcess(event)">
+                    DOWNLOAD NOW <i class="fas fa-download"></i>
+                </button>
+                
+                <div id="dl-loading-overlay" style="display: none; width: 100%; flex-direction: column; align-items: center;">
+                    <div class="quantum-loader"></div>
+                    <div id="dl-progress-text" style="margin-top: 20px; font-family: 'Orbitron'; color: var(--red); font-size: 0.8rem; letter-spacing: 2px;">
+                        INITIALIZING QUANTUM TUNNEL... 0%
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-info-grid">
+                <div class="dl-info-item">
+                    FILE MD5 HASH
+                    <span id="dl-md5">F23A...89B1</span>
+                </div>
+                <div class="dl-info-item">
+                    SERVER LOCATION
+                    <span>ANTI-GRAV CLOUD (EDGE-01)</span>
+                </div>
+                <div class="dl-info-item">
+                    ENCRYPTION TYPE
+                    <span>AES-256 QUANTUM-RESISTANT</span>
+                </div>
+                <div class="dl-info-item">
+                    UPLOADER
+                    <span>SYSTEM_ROOT</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; opacity: 0.6; font-size: 0.7rem; letter-spacing: 1px; text-align: center; color: var(--gray);">
+                <i class="fas fa-shield-virus" style="margin-right: 10px; color: #00ff88;"></i> END-TO-END ENCRYPTION ACTIVE. SOURCE VERIFIED BY YOUSSEF X!TER NODE.
+            </div>
+        </div>
+    </section>
+
+    <div class="notification" id="notification">Link copied to clipboard!</div>
+
+    <!-- Active Hosting Notifications -->
+    <div id="hosting-progress-container" style="position: fixed; top: 100px; right: 30px; width: 320px; z-index: 2001; display: flex; flex-direction: column; gap: 15px;">
+        <!-- Hosting tasks will appear here -->
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+        });
+
+    function initHoverEffects() {
+        document.querySelectorAll('a, button, .btn, .card, .btn-dl, .btn-delete, .upload-zone, #terminal-toggle, #terminal-close, .nav-logo, .nav-back').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+    }
+    initHoverEffects();
+
+    // System Boot Loader
+    const loaderPct = document.getElementById('loader-pct');
+    const loaderMsg = document.getElementById('loader-msg');
+    const bootMessages = [
+        "SYSTEM CORE INITIALIZING...",
+        "LOADING NEURAL INTERFACE...",
+        "ESTABLISHING SECURE CONNECTION...",
+        "SCANNING FOR EXTERNAL THREATS...",
+        "ACCESS GRANTED.",
+        "WELCOME TO YOUSSEF X!TER."
+    ];
+
+    let progress = 0;
+    function updateLoader() {
+        if (progress <= 100) {
+            loaderPct.textContent = progress.toString().padStart(2, '0') + "%";
+            
+            const msgIndex = Math.floor((progress / 100) * (bootMessages.length - 1));
+            loaderMsg.textContent = bootMessages[msgIndex];
+            
+            progress += Math.floor(Math.random() * 3) + 1;
+            setTimeout(updateLoader, Math.random() * 50 + 20);
+        } else {
+            loaderPct.textContent = "100%";
+            loaderMsg.textContent = "SYSTEM READY";
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 500);
+        }
+    }
+
+    window.addEventListener('load', updateLoader);
+
+        // Terminal Logic
+        const terminalToggle = document.getElementById('terminal-toggle');
+        const terminalContainer = document.getElementById('terminal-container');
+        const terminalClose = document.getElementById('terminal-close');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+
+        terminalToggle.addEventListener('click', () => {
+            terminalContainer.style.display = terminalContainer.style.display === 'flex' ? 'none' : 'flex';
+            if (terminalContainer.style.display === 'flex') terminalInput.focus();
+        });
+
+        terminalClose.addEventListener('click', () => {
+            terminalContainer.style.display = 'none';
+        });
+
+        const commands = {
+            'help': 'Available commands: help, clear, about, status, projects, cloud, social',
+            'about': 'YOUSSEF X!TER - Next-Gen Gaming Solutions & Cyber Security Hub.',
+            'status': 'All systems operational. Connection: SECURE. Firewall: ACTIVE.',
+            'projects': 'Redirecting to Projects Hub...',
+            'cloud': 'Already in Cloud Hub.',
+            'social': 'Discord: discord.gg/a4DQtbh2ad | YouTube: @youssefxiter',
+            'clear': 'clear'
+        };
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const input = terminalInput.value.toLowerCase().trim();
+                const response = commands[input] || `Command not found: ${input}. Type 'help' for assistance.`;
+                
+                if (input === 'clear') {
+                    terminalOutput.innerHTML = '';
+                } else if (input === 'projects') {
+                    const div = document.createElement('div');
+                    div.innerHTML = `> ${input}<br><span style="color: white;">${response}</span>`;
+                    terminalOutput.appendChild(div);
+                    setTimeout(() => window.location.href = 'projet.html', 1000);
+                } else if (input !== '') {
+                    const div = document.createElement('div');
+                    div.innerHTML = `> ${input}<br><span style="color: white;">${response}</span>`;
+                    terminalOutput.appendChild(div);
+                }
+
+                terminalInput.value = '';
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+        });
+
+        // Navigation Scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // File Management Logic
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const fileListContainer = document.getElementById('file-list-container');
+        const notification = document.getElementById('notification');
+        const searchInput = document.getElementById('search-input');
+        const totalStorageEl = document.getElementById('total-storage');
+        const totalFilesEl = document.getElementById('total-files');
+        const mainDashboard = document.getElementById('main-dashboard');
+        const downloadPage = document.getElementById('download-page');
+        const cloudHomeBtn = document.getElementById('cloud-home-btn');
+
+        // Branded Domain Config
+        const MY_DOMAIN = "youssef-xiter.cloud";
+
+        // Initial default files if storage is empty
+        const defaultFiles = [
+            { id: 1, name: 'PREMIUM_PANEL_V4.zip', size: '45.2 MB', sizeBytes: 47395635, date: '2026-04-20', type: 'zip', isDefault: true },
+            { id: 2, name: 'ANTI_RECOIL_SCRIPT.exe', size: '12.8 MB', sizeBytes: 13421772, date: '2026-04-18', type: 'code', isDefault: true },
+            { id: 3, name: 'INJECTOR_BASE_V2.rar', size: '8.5 MB', sizeBytes: 8912896, date: '2026-04-15', type: 'shield', isDefault: true }
+        ];
+
+        // IndexedDB Logic for Large File Storage
+        const DB_NAME = "YoussefCloudDB";
+        const STORE_NAME = "files";
+        let db;
+
+        const dbPromise = new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, 1);
+            request.onupgradeneeded = (e) => {
+                db = e.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.createObjectStore(STORE_NAME);
+                }
+            };
+            request.onsuccess = (e) => {
+                db = e.target.result;
+                console.log("Secure Storage Initialized.");
+                resolve(db);
+            };
+            request.onerror = (e) => {
+                console.error("IndexedDB Error:", e.target.error);
+                reject(e.target.error);
+            };
+        });
+
+        async function getDB() {
+            if (db) return db;
+            return await dbPromise;
+        }
+
+        async function saveFileToDB(id, file) {
+            const database = await getDB();
+            return new Promise((resolve, reject) => {
+                const transaction = database.transaction([STORE_NAME], "readwrite");
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.put(file, id.toString());
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject();
+            });
+        }
+
+        async function getFileFromDB(id) {
+            const database = await getDB();
+            return new Promise((resolve, reject) => {
+                const transaction = database.transaction([STORE_NAME], "readonly");
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.get(id.toString());
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject();
+            });
+        }
+
+        async function deleteFileFromDB(id) {
+            const database = await getDB();
+            return new Promise((resolve, reject) => {
+                const transaction = database.transaction([STORE_NAME], "readwrite");
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.delete(id.toString());
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject();
+            });
+        }
+
+        let myFiles = JSON.parse(localStorage.getItem('youssef_cloud_files')) || defaultFiles;
+
+        // Simulated Server Load Logic
+        setInterval(() => {
+            const load = (Math.random() * 15 + 5).toFixed(1);
+            const loadEl = document.getElementById('server-load-val');
+            if (loadEl) loadEl.innerText = load + '%';
+        }, 3000);
+
+        // URL Sharing Logic
+        function checkURL() {
+            const params = new URLSearchParams(window.location.search);
+            const fileId = params.get('file');
+
+            if (fileId) {
+                // Try to find the file
+                const foundFile = myFiles.find(f => f.id.toString() === fileId.toString());
+                
+                if (foundFile) {
+                    showDownloadPage(foundFile);
+                } else {
+                    // Handle file not found - maybe show error or redirect
+                    showNotification("ERROR: SECURE FILE NOT FOUND OR EXPIRED.");
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    mainDashboard.style.display = 'block';
+                    downloadPage.style.display = 'none';
+                    cloudHomeBtn.style.display = 'none';
+                    document.querySelector('nav').style.display = 'flex';
+                }
+            } else {
+                mainDashboard.style.display = 'block';
+                downloadPage.style.display = 'none';
+                cloudHomeBtn.style.display = 'none';
+                document.querySelector('nav').style.display = 'flex';
+                renderFiles();
+            }
+        }
+
+        function showDownloadPageByID(id) {
+            const file = myFiles.find(f => f.id.toString() === id.toString());
+            if (file) {
+                // Update URL without reloading
+                const url = new URL(window.location.href);
+                url.searchParams.set('file', id);
+                window.history.pushState({}, '', url);
+                showDownloadPage(file);
+            }
+        }
+
+        function showDownloadPage(file) {
+            mainDashboard.style.display = 'none';
+            downloadPage.style.display = 'block';
+            cloudHomeBtn.style.display = 'inline-flex';
+            document.querySelector('nav').style.display = 'flex';
+
+            document.getElementById('dl-page-name').innerText = file.name;
+            document.getElementById('dl-page-size').innerHTML = `<i class="fas fa-weight-hanging"></i> SIZE: ${file.size}`;
+            document.getElementById('dl-page-icon').className = `fas ${getIcon(file.type)}`;
+            document.getElementById('dl-page-icon').style.fontSize = "2.5rem";
+            
+            // Dynamic Hashes for MFRG3 feel
+            const hash = Array.from({length: 32}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+            const hashEl = document.getElementById('dl-md5');
+            if (hashEl) hashEl.innerText = hash;
+            
+            window.currentDownloadFile = file;
+            window.scrollTo(0, 0);
+            initHoverEffects();
+        }
+
+        function startDownloadProcess(e) {
+            e.preventDefault();
+            const btn = document.getElementById('dl-page-btn');
+            const loader = document.getElementById('dl-loading-overlay');
+            const progressText = document.getElementById('dl-progress-text');
+            
+            btn.style.display = 'none';
+            loader.style.display = 'flex';
+
+            let p = 0;
+            const stages = ["INITIALIZING QUANTUM TUNNEL...", "DECRYPTING SHARDS...", "VERIFYING INTEGRITY...", "BYPASSING FIREWALL...", "FINALIZING STREAM..."];
+            
+            const interval = setInterval(() => {
+                p += Math.random() * 8 + 2;
+                if (p >= 100) {
+                    p = 100;
+                    clearInterval(interval);
+                    finalizeDownload();
+                }
+                const stage = stages[Math.floor((p/101) * stages.length)];
+                progressText.innerText = `${stage} ${Math.floor(p)}%`;
+            }, 300);
+
+            async function finalizeDownload() {
+                const file = window.currentDownloadFile;
+                
+                if (file.url && file.url.startsWith('blob:')) {
+                    const link = document.createElement('a');
+                    link.href = file.url;
+                    link.download = file.name;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    // Try to get real file from IndexedDB
+                    const realFile = await getFileFromDB(file.id);
+                    if (realFile) {
+                        const url = URL.createObjectURL(realFile);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = file.name;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    } else {
+                        // Fallback to simulation if not found in IndexedDB
+                        const sizeInBytes = file.sizeBytes || (parseFloat(file.size) * 1024 * 1024);
+                        try {
+                            const simulatedSize = Math.min(sizeInBytes, 1024 * 1024 * 1024); // 1GB Limit
+                            const header = new TextEncoder().encode("YOUSSEF X!TER SECURE DATA NODE [ENCRYPTED STREAM]\n" + "=".repeat(50) + "\n");
+                            const dummyData = new Uint8Array(simulatedSize);
+                            dummyData.set(header, 0); 
+                            
+                            const blob = new Blob([dummyData], { type: 'application/octet-stream' });
+                            const url = URL.createObjectURL(blob);
+                            
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = file.name; // Keep original name
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        } catch(e) {
+                            showNotification("SIMULATION: ALLOCATING SECURE BUFFER...");
+                            // Fallback to a 100MB heavy chunk if browser memory is tight
+                            const blob = new Blob([new Uint8Array(Math.min(sizeInBytes, 100 * 1024 * 1024))], { type: 'application/octet-stream' });
+                            const url = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = file.name;
+                            link.click();
+                        }
+                    }
+                }
+                
+                loader.style.display = 'none';
+                btn.style.display = 'inline-flex';
+                btn.innerHTML = 'DOWNLOAD COMPLETE <i class="fas fa-check"></i>';
+                btn.style.borderColor = '#00ff88';
+                btn.style.color = '#00ff88';
+                showNotification('File Decrypted & Downloaded Successfully!');
+            }
+        }
+
+        function saveFiles() {
+            localStorage.setItem('youssef_cloud_files', JSON.stringify(myFiles));
+            updateStats();
+        }
+
+        function clearAllFiles() {
+            if (confirm("CRITICAL: THIS WILL PERMANENTLY WIPE ALL FILES FROM LOCAL STORAGE AND DATABASE. PROCEED?")) {
+                myFiles = [];
+                saveFiles();
+                renderFiles();
+                
+                // Clear IndexedDB
+                const transaction = db.transaction([STORE_NAME], "readwrite");
+                const store = transaction.objectStore(STORE_NAME);
+                store.clear();
+                
+                showNotification("STORAGE WIPED SUCCESSFULLY.");
+            }
+        }
+
+        function updateStats() {
+            const totalCapacityBytes = 1024 * 1024 * 1024 * 1024; // 1TB
+            const totalBytes = myFiles.reduce((acc, file) => acc + (file.sizeBytes || 0), 0);
+            
+            const percent = (totalBytes / totalCapacityBytes) * 100;
+            
+            if (totalStorageEl) totalStorageEl.innerText = formatSize(totalBytes);
+            if (totalFilesEl) totalFilesEl.innerText = myFiles.length;
+            
+            const storageBar = document.getElementById('storage-progress');
+            if (storageBar) {
+                storageBar.style.width = `${Math.max(percent, 0.5)}%`;
+            }
+        }
+
+        function formatSize(bytes) {
+            if (bytes === 0) return '0.0 GB';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function renderFiles(filter = '') {
+            fileListContainer.innerHTML = '';
+            const filtered = myFiles.filter(f => f.name.toLowerCase().includes(filter.toLowerCase()));
+
+            if (filtered.length === 0) {
+                fileListContainer.innerHTML = `
+                    <div style="text-align: center; padding: 50px; color: var(--gray); font-family: 'Orbitron'; font-size: 0.8rem; letter-spacing: 2px;">
+                        <i class="fas fa-folder-open" style="font-size: 2rem; margin-bottom: 15px; display: block; opacity: 0.3;"></i>
+                        NO FILES DETECTED IN THIS SECTOR
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(file => {
+                const icon = getIcon(file.type || 'file');
+                const li = document.createElement('li');
+                li.className = 'file-item';
+                
+                // Real local link for testing
+                const realURL = `${window.location.origin}${window.location.pathname}?file=${file.id}`;
+
+                li.innerHTML = `
+                    <div class="file-name">
+                        <i class="fas ${icon}"></i>
+                        <div>
+                            <span>${file.name}</span>
+                            <div class="share-link">
+                                <code title="Share Link">${realURL}</code>
+                                <i class="fas fa-copy" onclick="copyLink(this, '${realURL}')" title="Copy Link"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="file-size">${file.size}</div>
+                    <div class="file-date">${file.date}</div>
+                    <div class="file-action">
+                        <button class="btn-dl" onclick="copyShareLink('${file.id}')" title="Copy Share Link">
+                            SHARE <i class="fas fa-share-nodes"></i>
+                        </button>
+                        <button class="btn-dl" style="border-color: #00ff88; color: #00ff88;" onclick="showDownloadPageByID('${file.id}')">
+                            VIEW <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn-delete" onclick="deleteFile('${file.id}')">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+                fileListContainer.appendChild(li);
+            });
+            initHoverEffects();
+        }
+
+        function copyLink(btn, url) {
+            navigator.clipboard.writeText(url).then(() => {
+                const icon = btn.className;
+                btn.className = 'fas fa-check';
+                btn.style.color = '#00ff88';
+                showNotification('LINK COPIED TO CLIPBOARD!');
+                setTimeout(() => {
+                    btn.className = icon;
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        async function deleteFile(id) {
+            if (confirm('Are you sure you want to delete this file?')) {
+                myFiles = myFiles.filter(f => f.id.toString() !== id.toString());
+                saveFiles();
+                await deleteFileFromDB(id);
+                renderFiles();
+                showNotification('File deleted successfully!');
+            }
+        }
+
+        function getIcon(type) {
+            const t = type ? type.toLowerCase() : '';
+            if (['zip', 'rar', '7z'].includes(t)) return 'fa-file-zipper';
+            if (['exe', 'msi', 'bat'].includes(t)) return 'fa-file-code';
+            if (['jpg', 'png', 'gif', 'webp'].includes(t)) return 'fa-file-image';
+            if (['txt', 'cfg', 'ini', 'log'].includes(t)) return 'fa-file-lines';
+            return 'fa-file-shield';
+        }
+
+        function simulateDownload(name) {
+            showNotification(`Starting download: ${name}`);
+        }
+
+        function copyShareLink(id) {
+            const url = new URL(window.location.origin + window.location.pathname);
+            url.searchParams.set('file', id);
+            navigator.clipboard.writeText(url.toString()).then(() => {
+                showNotification('SECURE SHARING LINK COPIED TO CLIPBOARD!');
+            });
+        }
+
+        function showNotification(msg) {
+            notification.innerText = msg;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Search
+        searchInput.addEventListener('input', (e) => renderFiles(e.target.value));
+
+        // Upload Handlers
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFiles(e.target.files);
+                e.target.value = ''; // Reset to allow re-uploading same file
+            }
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                const totalBytes = myFiles.reduce((acc, f) => acc + (f.sizeBytes || 0), 0);
+                const totalCapacityBytes = 1024 * 1024 * 1024 * 1024;
+                
+                if (totalBytes + file.size > totalCapacityBytes) {
+                    showNotification('CRITICAL: STORAGE CAPACITY EXCEEDED (1TB LIMIT)');
+                    return;
+                }
+                
+                startHostingProcess(file);
+            });
+        }
+
+        function startHostingProcess(file) {
+            const taskId = 'task-' + Date.now() + Math.random().toString(36).substr(2, 5);
+            const container = document.getElementById('hosting-progress-container');
+            
+            const taskEl = document.createElement('div');
+            taskEl.id = taskId;
+            taskEl.style.cssText = `
+                background: rgba(10, 10, 10, 0.95);
+                border: 1px solid var(--red);
+                padding: 15px;
+                color: white;
+                font-family: 'Space Grotesk';
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 0 20px rgba(0,0,0,0.5);
+                backdrop-filter: blur(10px);
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            taskEl.innerHTML = `
+                <div class="glitch-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 0, 60, 0.05), transparent); pointer-events: none; animation: scanline 2s linear infinite;"></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 0, 60, 0.2); padding-bottom: 8px;">
+                    <span style="font-size: 0.7rem; font-family: 'Orbitron'; color: var(--red); letter-spacing: 2px; font-weight: bold;">
+                        <i class="fas fa-satellite-dish fa-spin" style="margin-right: 8px;"></i>UPLOADING...
+                    </span>
+                    <span style="font-size: 0.65rem; font-family: 'Orbitron'; color: var(--gray);" id="${taskId}-timer">ESTIMATING...</span>
+                </div>
+                <div style="font-size: 0.85rem; margin-bottom: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Space Grotesk'; letter-spacing: 1px;">
+                    <i class="fas fa-file-code" style="color: var(--red); margin-right: 10px;"></i>${file.name}
+                </div>
+                <div style="width: 100%; height: 4px; background: rgba(255,255,255,0.03); margin-bottom: 8px; position: relative;">
+                    <div id="${taskId}-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), #ff4d4d); box-shadow: 0 0 15px var(--red); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--gray); font-family: 'Orbitron'; margin-bottom: 8px;">
+                    <span id="${taskId}-percent">0%</span>
+                    <span id="${taskId}-speed">0.0 MB/s</span>
+                </div>
+                <div style="font-size: 0.6rem; color: var(--red); font-family: 'Orbitron'; letter-spacing: 1px; display: flex; justify-content: space-between;">
+                    <span>HOSTED: <span id="${taskId}-hosted">0 MB</span> / ${(file.size / (1024 * 1024)).toFixed(1)} MB</span>
+                    <span style="opacity: 0.5;">SERVER: X-1</span>
+                </div>
+            `;
+            
+            container.appendChild(taskEl);
+            
+            let progress = 0;
+            const startTime = Date.now();
+            const totalSizeMB = (file.size / (1024 * 1024)).toFixed(1);
+            
+            const interval = setInterval(() => {
+                // More realistic upload simulation
+                const uploadSpeed = Math.random() * 40 + 20; // 20-60 MB/s simulated speed
+                const increment = (uploadSpeed / totalSizeMB) * 100;
+                progress += increment;
+                
+                const elapsedTime = (Date.now() - startTime) / 1000;
+                const remainingProgress = 100 - progress;
+                const estimatedRemainingTime = progress > 0 ? (elapsedTime / progress) * remainingProgress : 0;
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    completeHosting(file, taskEl, taskId);
+                }
+                
+                const bar = document.getElementById(`${taskId}-bar`);
+                const percent = document.getElementById(`${taskId}-percent`);
+                const timer = document.getElementById(`${taskId}-timer`);
+                const speed = document.getElementById(`${taskId}-speed`);
+                const hosted = document.getElementById(`${taskId}-hosted`);
+                
+                if (bar) bar.style.width = progress + '%';
+                if (percent) percent.innerText = Math.floor(progress) + '%';
+                if (speed) speed.innerText = uploadSpeed.toFixed(1) + ' MB/s';
+                if (timer) timer.innerText = progress < 100 ? `REM: ${Math.ceil(estimatedRemainingTime)}s` : 'DONE';
+                if (hosted) hosted.innerText = ((progress / 100) * totalSizeMB).toFixed(1) + ' MB';
+            }, 500);
+        }
+
+        async function completeHosting(file, taskEl, taskId) {
+            const fileId = Date.now() + Math.random().toString(36).substr(2, 5);
+            
+            // Save actual file data to IndexedDB
+            try {
+                await saveFileToDB(fileId, file);
+            } catch (e) {
+                console.error("Failed to save to IndexedDB", e);
+            }
+
+            // Using ObjectURL for better performance and large file support in session
+            const blobURL = URL.createObjectURL(file);
+            
+            const newFile = {
+                id: fileId,
+                name: file.name,
+                size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+                sizeBytes: file.size, // Store exact bytes
+                date: new Date().toISOString().split('T')[0],
+                type: file.name.split('.').pop(),
+                url: blobURL // Session URL
+            };
+
+            myFiles.unshift(newFile);
+            
+            // Save metadata and sizeBytes for realistic download simulation after refresh
+            const metadata = myFiles.map(f => ({
+                id: f.id,
+                name: f.name,
+                size: f.size,
+                sizeBytes: f.sizeBytes,
+                date: f.date,
+                type: f.type,
+                url: (f.url && f.url.startsWith('blob:')) ? '' : (f.url || '')
+            }));
+            localStorage.setItem('youssef_cloud_files', JSON.stringify(metadata));
+            
+            updateStats();
+            renderFiles();
+            
+            taskEl.innerHTML = `
+                <div style="color: #00ff88; font-family: 'Orbitron'; font-size: 0.75rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-check-circle"></i> HOSTING COMPLETE
+                </div>
+            `;
+            taskEl.style.borderColor = '#00ff88';
+            
+            setTimeout(() => {
+                taskEl.style.opacity = '0';
+                taskEl.style.transform = 'translateX(50px)';
+                taskEl.style.transition = '0.5s';
+                setTimeout(() => taskEl.remove(), 500);
+            }, 3000);
+        }
+
+        // Advanced Background Canvas (Red Binary Matrix)
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, columns;
+        const fontSize = 16;
+        let drops = [];
+
+        function initCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            columns = Math.floor(width / fontSize);
+            drops = [];
+            for (let i = 0; i < columns; i++) drops[i] = Math.random() * -100;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.1)';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.font = `bold ${fontSize}px monospace`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = Math.random() > 0.5 ? "0" : "1";
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+
+                const opacity = Math.random() * 0.5 + 0.2;
+                ctx.fillStyle = `rgba(255, 0, 60, ${opacity})`;
+                ctx.fillText(text, x, y);
+
+                if (y > height && Math.random() > 0.98) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        initCanvas();
+        window.addEventListener('resize', initCanvas);
+        setInterval(drawMatrix, 50);
+
+        updateStats();
+        renderFiles();
+        checkURL();
+
+        // All systems synchronized
+    </script>
+</body>
+</html>

@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOUSSEF X!TER | Official Hub</title>
+    <link rel="icon" type="image/x-icon" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        :root {
+        --red: #ff003c;
+        --dark-red: #8b0000;
+        --bg: #030303;
+        --card: rgba(10, 10, 10, 0.85);
+        --gray: #a0a0a0;
+        --gold: #ffcc00;
+        --neon-red: 0 0 15px rgba(255, 0, 60, 0.8), 0 0 30px rgba(255, 0, 60, 0.4);
+        --neon-gold: 0 0 15px rgba(255, 204, 0, 0.8), 0 0 30px rgba(255, 204, 0, 0.4);
+        --glass: rgba(255, 255, 255, 0.03);
+        --border: rgba(255, 0, 60, 0.2);
+        --cyber-glow: 0 0 30px rgba(255, 0, 60, 0.2);
+        --glitch-1: #ff003c;
+        --glitch-2: #00f0ff;
+        --accent-gradient: linear-gradient(135deg, #ff003c 0%, #8b0000 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; cursor: none !important; }
+
+    /* Scanline Effect */
+    body::after {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+        background-size: 100% 2px, 3px 100%;
+        z-index: 999;
+        pointer-events: none;
+        opacity: 0.2;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { 
+        background: linear-gradient(var(--bg), var(--red), var(--bg));
+        border-radius: 10px;
+    }
+
+    body {
+        background-color: var(--bg);
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+        background-image: 
+            linear-gradient(rgba(255, 0, 60, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        background-size: 100% 2px, 3px 100%;
+        z-index: 999;
+        pointer-events: none;
+        opacity: 0.3;
+    }
+
+    #cursor {
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--red);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                    height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                    background 0.3s ease, border-color 0.3s ease;
+        mix-blend-mode: normal;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 20px rgba(255, 0, 60, 0.1);
+    }
+
+    #cursor.hover {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 0, 60, 0.15);
+        border-color: white;
+        box-shadow: 0 0 40px rgba(255, 0, 60, 0.3);
+    }
+
+    #cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 10px white;
+    }
+
+    /* Modern Navigation */
+    nav {
+        position: fixed;
+        top: 0; width: 100%;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(5, 5, 5, 0.7);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 0, 60, 0.2);
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+        padding: 12px 50px;
+        background: rgba(5, 5, 5, 0.9);
+        border-bottom: 1px solid var(--red);
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-logo {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 900;
+        color: white;
+        text-decoration: none;
+        letter-spacing: 4px;
+        display: flex;
+        align-items: center;
+        text-transform: uppercase;
+    }
+
+    .nav-logo span { 
+        color: var(--red); 
+        text-shadow: 0 0 10px var(--red);
+        margin-left: 8px;
+        font-size: 0.8rem;
+        background: rgba(255, 0, 60, 0.1);
+        padding: 2px 10px;
+        border: 1px solid var(--red);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-logo span::after {
+        content: "";
+        position: absolute;
+        top: 0; left: -100%; width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: logo-shimmer 3s infinite;
+    }
+
+    @keyframes logo-shimmer {
+        0% { left: -100%; }
+        20% { left: 100%; }
+        100% { left: 100%; }
+    }
+
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::before {
+            content: "[ "; opacity: 0; transition: 0.3s; color: var(--red);
+        }
+        .nav-links a::after {
+            content: " ]"; opacity: 0; transition: 0.3s; color: var(--red);
+        }
+
+        .nav-links a:hover { color: var(--red); text-shadow: var(--neon-red); }
+        .nav-links a:hover::before, .nav-links a:hover::after { opacity: 1; }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .menu-btn:hover { color: var(--red); }
+
+        /* Hero Header */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('banner.png') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 0, 60, 0.1) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(255,0,60,0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-circuit {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,0,60,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,0,60,0.05) 0%, transparent 50%);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-circuit::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            opacity: 0.1;
+        }
+
+        .glitch-wrapper {
+            position: absolute;
+            top: 25%; /* Slightly higher for more 'khwya' */
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            text-align: center;
+        }
+
+        .glitch-text {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 8vw, 5.5rem);
+            font-weight: 900;
+            color: white;
+            letter-spacing: clamp(5px, 2vw, 15px);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+        }
+
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .glitch-text::before {
+            color: var(--glitch-1);
+            left: 2px;
+            text-shadow: -2px 0 var(--glitch-2);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            color: var(--glitch-2);
+            left: -2px;
+            text-shadow: -2px 0 var(--glitch-1);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim-2 5s infinite linear alternate-reverse;
+        }
+
+        .sub-text {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 10px;
+            margin-top: 25px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            position: relative;
+        }
+
+        .sub-text::after {
+            content: "";
+            position: absolute;
+            bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 50px; height: 2px; background: var(--red);
+            box-shadow: var(--neon-red);
+        }
+
+        /* Cyber Cards */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: 0.6s;
+        }
+
+        .card:hover::after { left: 100%; }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 60, 0.05));
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--red);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.2);
+            background: rgba(15, 15, 15, 0.95);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 0, 60, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.2;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .card:hover::after {
+            opacity: 0.5;
+            background-size: 20px 20px;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 2px;
+        }
+
+        .card h3 i { color: var(--red); filter: drop-shadow(0 0 5px var(--red)); }
+
+        .features { list-style: none; margin-bottom: 30px; }
+        .features li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .features li i { font-size: 0.8rem; }
+        .features li i.fa-check { color: #00ff88; }
+        .features li i.fa-times { color: var(--red); }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 0, 60, 0.05);
+            border: 1px solid var(--red);
+            color: white;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after { left: 100%; }
+
+        .btn:hover {
+            background: var(--red);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+        }
+
+        /* Premium Badge */
+        .card-premium { border-color: var(--gold); background: rgba(20, 18, 10, 0.8); }
+        .card-premium h3 i { color: var(--gold); filter: drop-shadow(0 0 5px var(--gold)); }
+        .btn-gold { border-color: var(--gold); color: var(--gold); background: rgba(255, 204, 0, 0.05); }
+        .btn-gold:hover { background: var(--gold); color: black; box-shadow: 0 0 20px var(--gold); }
+
+        /* Cyber Icon Styling */
+        .cyber-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 60, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            position: relative;
+            transition: 0.5s;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.1);
+        }
+
+        .cyber-icon-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--red));
+            animation: rotate-border 4s linear infinite;
+            opacity: 0.2;
+            transition: 0.5s;
+        }
+
+        .cyber-icon-wrapper:hover::before { 
+            opacity: 1; 
+            background: conic-gradient(var(--red), var(--gold), transparent, var(--red));
+            animation-duration: 2s;
+        }
+
+        .cyber-icon-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            background: var(--bg);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .cyber-icon-wrapper i {
+            font-size: 2rem;
+            color: var(--red);
+            z-index: 2;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 10px rgba(255, 0, 60, 0.3));
+        }
+
+        .cyber-icon-wrapper:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.4);
+            border-color: var(--red);
+        }
+
+        .cyber-icon-wrapper:hover i {
+            transform: scale(1.2) rotate(10deg);
+            color: white;
+            filter: drop-shadow(0 0 20px var(--red));
+        }
+
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Status & Utilities */
+        .online-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: rgba(0,255,136,0.05);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            border-radius: 2px;
+            font-size: 0.65rem;
+            font-family: 'Orbitron';
+            text-transform: uppercase;
+            margin-top: 35px;
+            letter-spacing: 2px;
+        }
+
+        .pulse-dot {
+            width: 6px; height: 6px;
+            background: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff88;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(2deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        /* Section Headings */
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            background: linear-gradient(to bottom, #fff 50%, #666);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title .line {
+            width: 60px; height: 3px;
+            background: var(--red);
+            margin: 0 auto;
+            box-shadow: var(--neon-red);
+        }
+
+        /* Footer & Back to top */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 45px; height: 45px;
+            background: var(--red);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+        }
+
+        #back-to-top.visible { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: translateY(-5px); background: white; color: var(--red); }
+
+        footer {
+            background: #020202;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #111;
+            position: relative;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+        }
+
+        .footer-logo {
+            font-family: 'Syncopate';
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            margin-bottom: 25px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 0, 60, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transition: 0.1s;
+            filter: blur(80px);
+        }
+
+        .card:hover {
+            animation: card-glitch 0.3s infinite;
+        }
+
+        @keyframes card-glitch {
+            0% { transform: translate(0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            75% { transform: translate(-1px, -1px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 992px) {
+            .glitch-text { font-size: 4rem; letter-spacing: 8px; }
+            nav { padding: 15px 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .glitch-text { font-size: 2.2rem; letter-spacing: 4px; }
+            .sub-text { font-size: 0.55rem; letter-spacing: 3px; }
+            .section-title h2 { font-size: 1.5rem; letter-spacing: 6px; }
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 70%; height: 100vh;
+                background: rgba(3, 3, 3, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s;
+                z-index: 999;
+                backdrop-filter: blur(20px);
+                border-left: 1px solid var(--red);
+            }
+            .nav-links.active { right: 0; }
+            .menu-btn { display: block; z-index: 1001; }
+            nav { padding: 15px 20px; }
+            .card { padding: 25px; }
+            
+            .grid { grid-template-columns: 1fr; gap: 20px; }
+            
+            #terminal-container { 
+                width: 90%; 
+                left: 5%; 
+                bottom: 80px; 
+                height: 400px;
+            }
+            #terminal-toggle {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+            }
+            #cursor, #cursor-dot { display: none !important; }
+            * { cursor: auto !important; }
+        }
+
+        /* Terminal Style */
+        #terminal-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--red);
+            color: white;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+            transition: 0.3s;
+        }
+
+        #terminal-toggle:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        #terminal-container {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 400px;
+            height: 300px;
+            background: rgba(5, 5, 5, 0.95);
+            border: 1px solid var(--red);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            font-family: 'Space Grotesk', monospace;
+            overflow: hidden;
+            animation: terminal-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes terminal-in {
+            from { transform: translateY(20px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .terminal-header {
+            background: var(--red);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            font-family: 'Orbitron';
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 15px;
+            font-size: 0.8rem;
+            color: var(--red);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .terminal-body::-webkit-scrollbar { display: none; }
+
+        .terminal-input-area {
+            display: flex;
+            padding: 10px 15px;
+            border-top: 1px solid rgba(255, 0, 60, 0.2);
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-prompt { color: var(--red); font-weight: bold; }
+
+        #terminal-input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            flex: 1;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.8rem;
+        }
+
+        .terminal-output { margin-bottom: 10px; white-space: pre-wrap; }
+        .command-history { color: #888; margin-bottom: 5px; }
+
+    </style>
+
+</head>
+<body>
+    <div id="loader">
+        <div class="loader-scanline"></div>
+        <div class="loader-content">
+            <div class="cyber-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="loader-logo" style="background: url('logo.jpg') center/cover; width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 0 20px var(--red); border: 2px solid var(--red);"></div>
+            </div>
+            <div class="loader-status">
+                <div class="loader-pct" id="loader-pct">00%</div>
+                <div class="loader-msg" id="loader-msg">INITIALIZING SYSTEM...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <!-- Back to top -->
+    <div id="back-to-top"><i class="fas fa-chevron-up"></i></div>
+
+    <!-- Terminal -->
+    <div id="terminal-toggle" class="cyber-icon-wrapper" style="width: 50px; height: 50px; bottom: 30px; left: 30px; position: fixed; border-radius: 4px;">
+        <i class="fas fa-terminal" style="font-size: 1.2rem;"></i>
+    </div>
+    <div id="terminal-container">
+        <div class="terminal-header">
+            <span>SYSTEM TERMINAL v4.0.2</span>
+            <i class="fas fa-times" id="terminal-close" style="cursor: pointer;"></i>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+            <div class="terminal-output">Welcome to YOUSSEF X!TER Secure Terminal.
+Type 'help' for available commands.</div>
+        </div>
+        <div class="terminal-input-area">
+            <span class="terminal-prompt">youssef@xiter:~$</span>
+            <input type="text" id="terminal-input" autofocus autocomplete="off">
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <a href="#home" class="nav-logo">
+            <img src="logo.jpg" style="width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--red); margin-right: 12px; box-shadow: 0 0 10px rgba(255,0,0,0.3);">
+            YOUSSEF <span>X!TER</span>
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#panels">Panels</a>
+            <a href="projet.html">Projects</a>
+            <a href="hosting.html"><i class="fas fa-cloud"></i> Cloud</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <header id="home">
+        <canvas id="bg-canvas"></canvas>
+        <div class="hero-glow"></div>
+        <div class="hero-circuit"></div>
+        <div class="hero-scanner"></div>
+        <div class="glitch-wrapper" data-aos="zoom-in">
+            <h1 class="glitch-text" data-text="YOUSSEF X!TER">YOUSSEF X!TER</h1>
+            <div class="sub-text">Next-Gen Gaming Solutions</div>
+            <div class="online-status">
+                <div class="pulse-dot"></div>
+                System Online: v4.0.2
+            </div>
+        </div>
+        
+        <a href="#products" class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </header>
+
+    <style>
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            color: white;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: 0.3s;
+            z-index: 100; /* Ensured it is above other elements */
+            padding: 15px; /* Larger hit area */
+            cursor: pointer !important;
+        }
+        .scroll-indicator:hover { opacity: 1; color: var(--red); }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+
+    <div class="container" id="panels">
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 80px;">
+            <div class="card" style="padding: 25px; text-align: center; border: 1px dashed var(--red);" data-aos="fade-up" data-aos-delay="100">
+                <div style="font-size: 0.65rem; color: var(--red); font-family: 'Orbitron'; margin-bottom: 10px; letter-spacing: 3px;">CENTRAL NODE</div>
+                <div style="font-size: 1.4rem; font-family: 'Syncopate'; font-weight: bold; color: white;">CASABLANCA, MA</div>
+                <div style="margin-top: 10px; font-size: 0.6rem; color: #00ff88; font-family: 'Orbitron'; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span id="ping-val">24ms</span>
+                    <div class="pulse-dot" style="width: 6px; height: 6px;"></div>
+                    SIGNAL: OPTIMAL
+                </div>
+            </div>
+            <div class="card" style="padding: 25px; text-align: center; border: 1px dashed var(--red);" data-aos="fade-up" data-aos-delay="200">
+                <div style="font-size: 0.65rem; color: var(--red); font-family: 'Orbitron'; margin-bottom: 10px; letter-spacing: 3px;">ENCRYPTION</div>
+                <div style="font-size: 1.4rem; font-family: 'Syncopate'; font-weight: bold; color: white;">AES-256 BIT</div>
+                <div style="margin-top: 10px; font-size: 0.6rem; color: #00ff88; font-family: 'Orbitron';">STATUS: ACTIVE</div>
+            </div>
+            <div class="card" style="padding: 25px; text-align: center; border: 1px dashed var(--red);" data-aos="fade-up" data-aos-delay="300">
+                <div style="font-size: 0.65rem; color: var(--red); font-family: 'Orbitron'; margin-bottom: 10px; letter-spacing: 3px;">FIREWALL</div>
+                <div style="font-size: 1.4rem; font-family: 'Syncopate'; font-weight: bold; color: white;">Y-SHIELD v4</div>
+                <div style="margin-top: 10px; font-size: 0.6rem; color: #00ff88; font-family: 'Orbitron';">THREATS: 0</div>
+            </div>
+        </div>
+
+        <!-- System Monitor Dashboard -->
+        <div class="section-title" data-aos="fade-up">
+            <h2>LIVE MONITORING</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div class="card" style="margin-bottom: 100px; padding: 40px;" data-aos="zoom-in">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+                <div class="monitor-stat">
+                    <p style="font-family: 'Orbitron'; font-size: 0.7rem; color: var(--gray); margin-bottom: 15px;">CPU CORE LOAD</p>
+                    <div style="width: 100%; height: 60px; background: rgba(0,0,0,0.3); position: relative; overflow: hidden; border: 1px solid rgba(255,0,0,0.1);">
+                        <canvas id="cpu-chart" style="width: 100%; height: 100%;"></canvas>
+                    </div>
+                </div>
+                <div class="monitor-stat">
+                    <p style="font-family: 'Orbitron'; font-size: 0.7rem; color: var(--gray); margin-bottom: 15px;">MEMORY ALLOCATION</p>
+                    <h4 id="mem-val" style="font-family: 'Syncopate'; font-size: 1.2rem; color: var(--red);">1.2 GB</h4>
+                    <div style="width: 100%; height: 4px; background: rgba(255,255,255,0.05); margin-top: 10px;">
+                        <div id="mem-bar" style="width: 45%; height: 100%; background: var(--red); box-shadow: 0 0 10px var(--red);"></div>
+                    </div>
+                </div>
+                <div class="monitor-stat">
+                    <p style="font-family: 'Orbitron'; font-size: 0.7rem; color: var(--gray); margin-bottom: 15px;">UPLINK TRAFFIC</p>
+                    <h4 id="net-val" style="font-family: 'Syncopate'; font-size: 1.2rem; color: white;">842 KB/s</h4>
+                    <p style="font-size: 0.6rem; color: #00ff88; font-family: 'Orbitron'; margin-top: 5px;"><i class="fas fa-caret-up"></i> SECURE STREAM ACTIVE</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container" id="about" style="margin-bottom: 100px;">
+        <div class="section-title" data-aos="fade-up">
+            <h2>SYSTEM CORE</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+            <div data-aos="fade-right">
+                <h3 style="font-family: 'Orbitron'; color: var(--red); margin-bottom: 20px; letter-spacing: 3px;">ELITE GAMING ARCHITECTURE</h3>
+                <p style="color: var(--gray); font-size: 1.1rem; line-height: 2; margin-bottom: 30px;">
+                    YOUSSEF X!TER is not just a hub; it's a revolutionary platform designed for gamers who demand perfection. Our kernel-level security protocols ensure that your experience is safe, fast, and completely undetected.
+                </p>
+                <div style="display: flex; gap: 20px;">
+                    <div class="cyber-icon-wrapper" style="width: 50px; height: 50px; margin: 0;">
+                        <i class="fas fa-microchip" style="font-size: 1.2rem;"></i>
+                    </div>
+                    <div class="cyber-icon-wrapper" style="width: 50px; height: 50px; margin: 0;">
+                        <i class="fas fa-shield-halved" style="font-size: 1.2rem;"></i>
+                    </div>
+                    <div class="cyber-icon-wrapper" style="width: 50px; height: 50px; margin: 0;">
+                        <i class="fas fa-bolt" style="font-size: 1.2rem;"></i>
+                    </div>
+                </div>
+            </div>
+            <div style="position: relative;" data-aos="fade-left">
+                <div style="width: 100%; height: 300px; border: 1px solid var(--red); position: relative; overflow: hidden; background: rgba(255,0,0,0.05);">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Syncopate'; font-size: 3rem; opacity: 0.1; color: var(--red);">SECURE</div>
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(transparent, var(--red)); opacity: 0.2;"></div>
+                    <canvas id="about-canvas" style="width: 100%; height: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="products">
+        <div class="grid">
+            
+            <div class="card" data-aos="fade-right">
+                <div class="cyber-icon-wrapper" style="margin: 0 0 20px 0; width: 60px; height: 60px;">
+                    <i class="fas fa-unlock" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3>FREE PANEL</h3>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Aimbot Rage / AI</li>
+                    <li><i class="fas fa-check"></i> ESP Menu</li>
+                    <li><i class="fas fa-check"></i> Tout Teleport</li>
+                    <li><i class="fas fa-times"></i> Anti-Cheat Bypass</li>
+                </ul>
+                <a href="free_panel.zip" download class="btn">Download <i class="fas fa-download"></i></a>
+            </div>
+
+            <div class="card card-premium" data-aos="fade-up">
+                <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: black; padding: 2px 10px; font-size: 0.7rem; font-weight: bold; font-family: 'Orbitron';">MOST POPULAR</div>
+                <div class="cyber-icon-wrapper" style="margin: 0 0 20px 0; width: 60px; height: 60px; border-color: var(--gold);">
+                    <i class="fas fa-crown" style="color: var(--gold); font-size: 1.5rem;"></i>
+                </div>
+                <h3>PREMIUM PANEL</h3>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> All Aim Bot Internal</li>
+                    <li><i class="fas fa-check"></i> Advanced ESP (Box, Skeleton)</li>
+                    <li><i class="fas fa-check"></i> Undetected Driver</li>
+                    <li><i class="fas fa-check"></i> Private Discord Access</li>
+                </ul>
+                <a href="https://discord.gg/a4DQtbh2ad" download class="btn btn-gold">Purchase <i class="fas fa-shopping-cart"></i></a>
+            </div>
+
+            <div class="card" data-aos="fade-left">
+                <div class="cyber-icon-wrapper" style="margin: 0 0 20px 0; width: 60px; height: 60px;">
+                    <i class="fas fa-microchip" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3>DRIVER PANEL</h3>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Kernel Fix Error</li>
+                    <li><i class="fas fa-check"></i> C++ Driver Base</li>
+                    <li><i class="fas fa-check"></i> Kernel Memory R/W</li>
+                </ul>
+                <a href="https://www.mediafire.com/file/picfsfqzlsguuq6/Fix+Error.rar/file" target="_blank" class="btn">Get Driver <i class="fas fa-external-link-alt"></i></a>
+            </div>
+
+        </div>
+
+        <div class="section-title" data-aos="fade-up" style="margin-top: 80px;">
+            <h2>SYSTEM HUB</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div class="grid" id="panels-grid" style="margin-bottom: 100px;">
+            <div class="card card-premium" data-aos="fade-up" data-aos-delay="100">
+                <div class="cyber-icon-wrapper" style="margin: 0 0 20px 0; width: 60px; height: 60px; border-color: var(--gold);">
+                    <i class="fas fa-crown" style="color: var(--gold); font-size: 1.5rem;"></i>
+                </div>
+                <h3>CLOUD HOSTING</h3>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; font-family: 'Orbitron'; margin-bottom: 8px;">
+                        <span id="home-storage-text">0.0 GB / 1TB</span>
+                        <span id="home-storage-percent">0%</span>
+                    </div>
+                    <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                        <div id="home-storage-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); box-shadow: 0 0 15px var(--red); transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1);"></div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 25px; line-height: 1.6;">Secure high-speed storage for your files. End-to-end encryption active. Max capacity: 1024 GB.</p>
+                <a href="hosting.html" class="btn btn-gold" style="width: 100%; justify-content: center;">ACCESS CLOUD <i class="fas fa-cloud"></i></a>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="cyber-icon-wrapper" style="margin: 0 0 20px 0; width: 60px; height: 60px;">
+                    <i class="fas fa-folder-open" style="font-size: 1.5rem;"></i>
+                </div>
+                <h3>PROJECTS HUB</h3>
+                <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 25px; line-height: 1.6;">Access our latest tools including <strong>PROJET FX</strong>, private scripts, and open-source contributions.</p>
+                <a href="projet.html" class="btn" style="width: 100%; justify-content: center;">VIEW PROJECTS <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Us Section -->
+    <section id="about" style="padding: 100px 0; background: rgba(5,5,5,0.3); position: relative;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>CORE CAPABILITIES</h2>
+                <div class="line"></div>
+            </div>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="card" style="text-align: center; padding: 40px;" data-aos="zoom-in">
+                    <div class="cyber-icon-wrapper">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h4 style="font-family: 'Orbitron'; margin-bottom: 15px; letter-spacing: 2px;">SECURE BYPASS</h4>
+                    <p style="color: var(--gray); font-size: 0.85rem;">Advanced kernel-level drivers designed to remain undetected by modern anti-cheat systems.</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 40px;" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="cyber-icon-wrapper">
+                        <i class="fas fa-bolt-lightning"></i>
+                    </div>
+                    <h4 style="font-family: 'Orbitron'; margin-bottom: 15px; letter-spacing: 2px;">ZERO LATENCY</h4>
+                    <p style="color: var(--gray); font-size: 0.85rem;">Optimized C++ core ensuring minimal impact on game performance and maximum response speed.</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 40px;" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="cyber-icon-wrapper">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h4 style="font-family: 'Orbitron'; margin-bottom: 15px; letter-spacing: 2px;">ELITE SUPPORT</h4>
+                    <p style="color: var(--gray); font-size: 0.85rem;">24/7 technical assistance and regular updates to ensure continuous functionality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="padding: 100px 0;">
+        <div class="container" style="max-width: 900px;">
+            <div class="section-title" data-aos="fade-up">
+                <h2>SYSTEM F.A.Q</h2>
+                <div class="line"></div>
+            </div>
+            <div class="card" style="margin-bottom: 25px; border-left: 4px solid var(--red);" data-aos="fade-up">
+                <h4 style="font-family: 'Orbitron'; margin-bottom: 15px; color: white; display: flex; justify-content: space-between; align-items: center;">
+                    How do I initialize the system?
+                    <i class="fas fa-plus" style="font-size: 0.8rem; color: var(--red);"></i>
+                </h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Download the package, extract using WinRAR, and execute as Administrator. Ensure all defensive systems are temporarily offline for proper injection.</p>
+            </div>
+            <div class="card" style="margin-bottom: 25px; border-left: 4px solid var(--red);" data-aos="fade-up" data-aos-delay="100">
+                <h4 style="font-family: 'Orbitron'; margin-bottom: 15px; color: white; display: flex; justify-content: space-between; align-items: center;">
+                    Is the Premium Panel undetected?
+                    <i class="fas fa-plus" style="font-size: 0.8rem; color: var(--red);"></i>
+                </h4>
+                <p style="color: var(--gray); font-size: 0.9rem;">Yes. Our Premium system utilizes a unique polymorphic engine and kernel-mode drivers that bypass EAC, BattlEye, and Vanguard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Terminal Footer -->
+    <!-- Live System Stats -->
+    <div class="container" style="margin-bottom: 100px;">
+        <div class="section-title" data-aos="fade-up">
+            <h2>NETWORK TOPOLOGY</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="card" style="text-align: center; border: 1px solid rgba(0,255,136,0.2);" data-aos="fade-up" data-aos-delay="100">
+                <div style="font-size: 2.5rem; color: #00ff88; margin-bottom: 15px;"><i class="fas fa-users"></i></div>
+                <div style="font-size: 1.5rem; font-family: 'Syncopate'; font-weight: bold;">5,420+</div>
+                <div style="font-size: 0.6rem; color: var(--gray); font-family: 'Orbitron'; margin-top: 10px;">ACTIVE USERS</div>
+            </div>
+            <div class="card" style="text-align: center; border: 1px solid rgba(0,240,255,0.2);" data-aos="fade-up" data-aos-delay="200">
+                <div style="font-size: 2.5rem; color: #00f0ff; margin-bottom: 15px;"><i class="fas fa-shield-virus"></i></div>
+                <div style="font-size: 1.5rem; font-family: 'Syncopate'; font-weight: bold;">100%</div>
+                <div style="font-size: 0.6rem; color: var(--gray); font-family: 'Orbitron'; margin-top: 10px;">ANTI-CHEAT BYPASS</div>
+            </div>
+            <div class="card" style="text-align: center; border: 1px solid rgba(255,204,0,0.2);" data-aos="fade-up" data-aos-delay="300">
+                <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 15px;"><i class="fas fa-clock"></i></div>
+                <div style="font-size: 1.5rem; font-family: 'Syncopate'; font-weight: bold;">99.9%</div>
+                <div style="font-size: 0.6rem; color: var(--gray); font-family: 'Orbitron'; margin-top: 10px;">UPTIME STATUS</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community CTA -->
+    <div class="container" style="margin-bottom: 100px;">
+        <div class="card" style="background: linear-gradient(135deg, rgba(88, 101, 242, 0.1), rgba(0, 0, 0, 0.9)); border: 1px solid #5865F2; padding: 60px; text-align: center; overflow: hidden;" data-aos="zoom-in">
+            <div style="position: absolute; top: -50px; right: -50px; font-size: 15rem; color: #5865F2; opacity: 0.05; transform: rotate(-15deg);">
+                <i class="fab fa-discord"></i>
+            </div>
+            <h2 style="font-family: 'Syncopate'; font-size: 2.5rem; margin-bottom: 20px; letter-spacing: 5px;">JOIN THE SERVER</h2>
+            <p style="color: var(--gray); max-width: 600px; margin: 0 auto 40px; line-height: 2;">
+                Connect with thousands of gamers, get real-time updates, and access private builds in our secure Discord community.
+            </p>
+            <a href="https://discord.gg/a4DQtbh2ad" target="_blank" class="btn" style="width: auto; padding: 20px 50px; border-color: #5865F2; color: #5865F2; display: inline-flex;">
+                ENTER DISCORD SERVER <i class="fab fa-discord"></i>
+            </a>
+            <style>
+                .btn[href*="discord"]:hover {
+                    background: #5865F2 !important;
+                    color: white !important;
+                    box-shadow: 0 0 30px #5865F2 !important;
+                }
+            </style>
+        </div>
+    </div>
+
+    <div class="container" style="margin-bottom: 100px;">
+        <div class="card" style="padding: 20px; border: 1px solid rgba(255,0,0,0.1); background: rgba(0,0,0,0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(255,0,0,0.1); padding-bottom: 10px;">
+                <span style="font-family: 'Orbitron'; font-size: 0.65rem; color: var(--red); letter-spacing: 2px;">LIVE NEURAL SYSTEM LOG</span>
+                <span style="font-family: 'Orbitron'; font-size: 0.5rem; color: var(--gray);">ENCRYPTION: AES-256</span>
+            </div>
+            <div id="system-logs" style="height: 120px; overflow-y: hidden; font-family: 'Space Grotesk', monospace; font-size: 0.7rem; color: var(--gray); line-height: 1.8;">
+                <!-- Logs will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="social-links" style="margin-bottom: 30px;">
+            <a href="https://discord.gg/a4DQtbh2ad" target="_blank" style="color: white; font-size: 1.8rem; margin: 0 20px; transition: 0.3s; display: inline-block;"><i class="fab fa-discord"></i></a>
+            <a href="https://www.youtube.com/@youssefxiter" target="_blank" style="color: white; font-size: 1.8rem; margin: 0 20px; transition: 0.3s; display: inline-block;"><i class="fab fa-youtube"></i></a>
+        </div>
+        <style>
+            .social-links a:hover {
+                color: var(--red) !important;
+                transform: scale(1.2);
+                filter: drop-shadow(0 0 10px var(--red));
+            }
+        </style>
+        DESIGNED BY YOUSSEF X!TER © 2026<br>
+        <span style="font-size: 0.6rem; opacity: 0.5;">CODING IS NOT A CRIME. IT'S A LIFESTYLE.</span>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+         // Mouse follow glow
+         document.addEventListener('mousemove', (e) => {
+             const glow = document.querySelector('.hero-glow');
+             if (glow) {
+                 glow.style.left = e.clientX - 400 + 'px';
+                 glow.style.top = e.clientY - 400 + 'px';
+             }
+             cursor.style.left = e.clientX + 'px';
+             cursor.style.top = e.clientY + 'px';
+             cursorDot.style.left = e.clientX + 'px';
+             cursorDot.style.top = e.clientY + 'px';
+         });
+
+          // Ping & Latency Simulation
+          setInterval(() => {
+              const ping = document.getElementById('ping-val');
+              if (ping) {
+                  const newVal = Math.floor(Math.random() * 5 + 18);
+                  ping.innerText = newVal + 'ms';
+              }
+          }, 2000);
+
+        function initHoverEffects() {
+            document.querySelectorAll('a, button, .btn, .card, #terminal-toggle, #terminal-close, .menu-btn, .scroll-indicator, #back-to-top, .social-links a').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('hover');
+                });
+            });
+        }
+
+        // Initialize hover effects on load
+        document.addEventListener('DOMContentLoaded', initHoverEffects);
+
+        // System Boot Loader
+        const loaderPct = document.getElementById('loader-pct');
+        const loaderMsg = document.getElementById('loader-msg');
+        const bootMessages = [
+            "INITIALIZING KERNEL...",
+            "LOADING NEURAL INTERFACE...",
+            "ESTABLISHING SECURE PROTOCOLS...",
+            "SCANNING FOR THREATS...",
+            "ACCESS GRANTED.",
+            "WELCOME YOUSSEF X!TER"
+        ];
+
+        let progress = 0;
+        function updateLoader() {
+            if (progress <= 100) {
+                loaderPct.textContent = progress.toString().padStart(2, '0') + "%";
+                
+                // Update message based on progress
+                const msgIndex = Math.floor((progress / 100) * (bootMessages.length - 1));
+                loaderMsg.textContent = bootMessages[msgIndex];
+                
+                progress += Math.floor(Math.random() * 3) + 1;
+                setTimeout(updateLoader, Math.random() * 50 + 20);
+            } else {
+                loaderPct.textContent = "100%";
+                loaderMsg.textContent = "SYSTEM READY";
+                setTimeout(() => {
+                    document.getElementById('loader').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('loader').style.display = 'none';
+                        AOS.init({ duration: 1000, once: true });
+                    }, 500);
+                }, 500);
+            }
+        }
+
+        window.addEventListener('load', updateLoader);
+
+        // Navigation & Progress Logic
+        const nav = document.querySelector('nav');
+        const progressBar = document.getElementById('progress-bar');
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            progressBar.style.width = scrolled + "%";
+            
+            if (winScroll > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            if (winScroll > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile Menu
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+
+        // Particle System
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = 'rgba(255, 0, 60, 0.4)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let count = (canvas.width * canvas.height) / 15000;
+            for (let i = 0; i < count; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) ** 2) + 
+                                   ((particlesArray[a].y - particlesArray[b].y) ** 2);
+                    if (distance < 15000) {
+                        let opacity = 1 - (distance / 15000);
+                        ctx.strokeStyle = `rgba(255, 0, 60, ${opacity * 0.15})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animate();
+
+        // Terminal Logic
+        const terminalToggle = document.getElementById('terminal-toggle');
+        const terminalContainer = document.getElementById('terminal-container');
+        const terminalClose = document.getElementById('terminal-close');
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalBody = document.getElementById('terminal-body');
+
+        terminalToggle.addEventListener('click', () => {
+            terminalContainer.style.display = terminalContainer.style.display === 'flex' ? 'none' : 'flex';
+            if (terminalContainer.style.display === 'flex') {
+                terminalInput.focus();
+            }
+        });
+
+        terminalClose.addEventListener('click', () => {
+            terminalContainer.style.display = 'none';
+        });
+
+        const commands = {
+            'help': 'Available commands: help, clear, about, status, projects, cloud, social',
+            'about': 'YOUSSEF X!TER - Next-Gen Gaming Solutions & Cyber Security Hub.',
+            'status': 'All systems operational. Connection: SECURE. Firewall: ACTIVE.',
+            'projects': 'Redirecting to Projects Hub...',
+            'cloud': 'Redirecting to Cloud Hub...',
+            'social': 'Discord: discord.gg/a4DQtbh2ad | YouTube: @youssefxiter',
+            'clear': 'clear'
+        };
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const input = terminalInput.value.toLowerCase().trim();
+                if (input) {
+                    // Add command to history
+                    const history = document.createElement('div');
+                    history.className = 'command-history';
+                    history.textContent = `youssef@xiter:~$ ${input}`;
+                    terminalBody.appendChild(history);
+
+                    // Process command
+                    if (input === 'clear') {
+                        terminalBody.innerHTML = '';
+                    } else if (commands[input]) {
+                        const output = document.createElement('div');
+                        output.className = 'terminal-output';
+                        output.textContent = commands[input];
+                        terminalBody.appendChild(output);
+
+                        // Redirect logic
+                        if (input === 'projects') setTimeout(() => window.location.href = 'projet.html', 1000);
+                        if (input === 'cloud') setTimeout(() => window.location.href = 'hosting.html', 1000);
+                    } else {
+                        const output = document.createElement('div');
+                        output.className = 'terminal-output';
+                        output.style.color = 'white';
+                        output.textContent = `Command not found: ${input}. Type 'help' for assistance.`;
+                        terminalBody.appendChild(output);
+                    }
+
+                    terminalInput.value = '';
+                     terminalBody.scrollTop = terminalBody.scrollHeight;
+                 }
+             }
+         });
+
+         // Helper functions for new UI elements
+         function openTerminal() {
+             terminalContainer.style.display = 'flex';
+             terminalInput.focus();
+         }
+
+         function updateHomeStats() {
+             const myFiles = JSON.parse(localStorage.getItem('youssef_cloud_files')) || [];
+             const totalBytes = myFiles.reduce((acc, file) => acc + (file.sizeBytes || 0), 0);
+             const totalCapacityBytes = 1024 * 1024 * 1024 * 1024; // 1TB
+             
+             const totalGB = (totalBytes / (1024 * 1024 * 1024)).toFixed(2);
+             const percent = (totalBytes / totalCapacityBytes) * 100;
+             
+             const textEl = document.getElementById('home-storage-text');
+             const percentEl = document.getElementById('home-storage-percent');
+             const barEl = document.getElementById('home-storage-bar');
+             
+             if (textEl) textEl.innerText = `${totalGB} GB / 1TB`;
+             if (percentEl) percentEl.innerText = `${Math.floor(percent)}%`;
+             if (barEl) barEl.style.width = `${Math.max(percent, 0.5)}%`;
+         }
+
+         // Run initial stats update
+         updateHomeStats();
+
+         // About Section Canvas Animation
+         const aboutCanvas = document.getElementById('about-canvas');
+         if (aboutCanvas) {
+             const aCtx = aboutCanvas.getContext('2d');
+             let aWidth, aHeight;
+
+             function resizeAbout() {
+                 aWidth = aboutCanvas.offsetWidth;
+                 aHeight = aboutCanvas.offsetHeight;
+                 aboutCanvas.width = aWidth;
+                 aboutCanvas.height = aHeight;
+             }
+
+             window.addEventListener('resize', resizeAbout);
+             resizeAbout();
+
+             function drawAbout() {
+                 aCtx.fillStyle = 'rgba(3, 3, 3, 0.1)';
+                 aCtx.fillRect(0, 0, aWidth, aHeight);
+
+                 const time = Date.now() * 0.001;
+                 
+                 // Draw scanning line
+                 const scanY = (Math.sin(time) * 0.5 + 0.5) * aHeight;
+                 aCtx.strokeStyle = 'rgba(255, 0, 60, 0.5)';
+                 aCtx.lineWidth = 2;
+                 aCtx.beginPath();
+                 aCtx.moveTo(0, scanY);
+                 aCtx.lineTo(aWidth, scanY);
+                 aCtx.stroke();
+
+                 // Draw random data points
+                 for(let i=0; i<10; i++) {
+                     const x = Math.random() * aWidth;
+                     const y = Math.random() * aHeight;
+                     aCtx.fillStyle = 'rgba(255, 0, 60, ' + Math.random() + ')';
+                     aCtx.fillRect(x, y, 2, 2);
+                 }
+
+                 requestAnimationFrame(drawAbout);
+             }
+             drawAbout();
+         }
+
+         // Live Monitoring JS
+         const cpuCanvas = document.getElementById('cpu-chart');
+         if (cpuCanvas) {
+             const cCtx = cpuCanvas.getContext('2d');
+             let cpuData = Array(50).fill(30);
+
+             function drawCpu() {
+                 const w = cpuCanvas.width = cpuCanvas.offsetWidth;
+                 const h = cpuCanvas.height = cpuCanvas.offsetHeight;
+                 
+                 cCtx.clearRect(0, 0, w, h);
+                 cCtx.strokeStyle = 'rgba(255, 0, 60, 0.5)';
+                 cCtx.lineWidth = 1;
+                 cCtx.beginPath();
+                 
+                 cpuData.push(Math.random() * 40 + 20);
+                 if (cpuData.length > 50) cpuData.shift();
+
+                 for (let i = 0; i < cpuData.length; i++) {
+                     const x = (i / (cpuData.length - 1)) * w;
+                     const y = h - (cpuData[i] / 100) * h;
+                     if (i === 0) cCtx.moveTo(x, y);
+                     else cCtx.lineTo(x, y);
+                 }
+                 cCtx.stroke();
+                 
+                 // Update other stats
+                 if (Math.random() > 0.8) {
+                     document.getElementById('mem-val').innerText = (Math.random() * 0.5 + 1.0).toFixed(1) + ' GB';
+                     document.getElementById('mem-bar').style.width = Math.random() * 20 + 30 + '%';
+                     document.getElementById('net-val').innerText = Math.floor(Math.random() * 500 + 500) + ' KB/s';
+                 }
+
+                 setTimeout(drawCpu, 200);
+             }
+             drawCpu();
+         }
+
+        // System Log Simulation
+        const logs = [
+            "INITIALIZING KERNEL BYPASS...",
+            "SECURITY HANDSHAKE SUCCESSFUL",
+            "INCOMING REQUEST FROM 192.168.1.104",
+            "ENCRYPTING DATA STREAM: ACTIVE",
+            "THREAT DETECTED: AUTO-REJECTION ENABLED",
+            "BUFFER OVERFLOW PROTECTION: OPTIMAL",
+            "CPU LOAD BALANCING AT 14.5%",
+            "UPLINK STABILIZED: 1.2 GB/S",
+            "SCANNING MEMORY ADDRESSES...",
+            "PATCHING SECURITY HOLES IN V4.0.2"
+        ];
+        const logEl = document.getElementById('system-logs');
+        if (logEl) {
+            setInterval(() => {
+                const log = document.createElement('p');
+                const time = new Date().toLocaleTimeString();
+                log.innerHTML = `<span style="color:var(--red)">[${time}]</span> > ${logs[Math.floor(Math.random() * logs.length)]}`;
+                logEl.appendChild(log);
+                if (logEl.children.length > 6) logEl.removeChild(logEl.firstChild);
+            }, 3000);
+        }
+
+        // Initializations
+        window.addEventListener('load', () => {
+            updateLoader();
+            updateHomeStats();
+            initHoverEffects();
+            AOS.init({ duration: 1000, once: true });
+        });
+    </script>
+</body>
+</html>
